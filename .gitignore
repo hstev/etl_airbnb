@@ -1,0 +1,7 @@
+data/*.csv
+data/*.json
+data/*.xlsx
+data/*.db
+logs/*.log
+__pycache__
+venv
