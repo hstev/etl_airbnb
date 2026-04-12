@@ -3,5 +3,6 @@ data/*.json
 data/*.xlsx
 data/*.db
 logs/*.log
+logs/*.txt
 __pycache__
 venv
