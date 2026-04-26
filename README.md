@@ -65,7 +65,9 @@ Dependencias principales del proyecto:
 
 ### 3) Ejecutar el proyecto
 
-Antes de ejecutar, asegúrate de tener MongoDB en ejecución y de contar con la base `airbnb_taller2` con las colecciones esperadas.
+Antes de ejecutar, asegúrate de tener MongoDB en ejecución y de contar con la base `airbnb_mx` con las colecciones esperadas.
+
+Nota sobre precios: en esta versión, `listings` puede incluir `price` además de `calendar`. El ETL prioriza `calendar.price` (precio por fecha) y usa `listings.price` como respaldo cuando falte valor en `calendar`.
 
 ```bash
 python main.py
@@ -98,7 +100,7 @@ python main.py
 4. Verificar log en `logs/`, por ejemplo:
 
 ```text
-2026-04-06 10:15:03,120 - INFO - Conectado a MongoDB: airbnb_taller2
+2026-04-06 10:15:03,120 - INFO - Conectado a MongoDB: airbnb_mx
 2026-04-06 10:15:03,981 - INFO - Iniciando transformación
 2026-04-06 10:15:05,444 - INFO - Dataset final: 82345 filas
 2026-04-06 10:15:05,912 - INFO - Datos cargados en SQLite

@@ -4,7 +4,7 @@ import pandas as pd
 
 
 class Extraccion:
-    def __init__(self, db_name="airbnb_taller2", uri="mongodb://localhost:27017/"):
+    def __init__(self, db_name="airbnb_mx", uri="mongodb://localhost:27017/"):
         self.client = MongoClient(uri)
         self.db = self.client[db_name]
         logging.info(f"Conectado a MongoDB: {db_name}")

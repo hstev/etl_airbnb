@@ -93,7 +93,7 @@ class Carga:
         if total_registros >= 5_000_000:
             logging.info("Dataset muy grande (%s registros). Exportando a CSV + XLSX resumen", total_registros)
             ruta_csv = self.output_dir / f"{nombre_base}.csv"
-            df.to_csv(ruta_csv, index=False)
+            df.to_csv(ruta_csv, index=False, encoding="utf-8-sig")
             logging.info("Archivo CSV generado: %s", ruta_csv)
 
             # Exportar XLSX con resumen (primeras 100k registros)

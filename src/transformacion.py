@@ -128,11 +128,17 @@ class Transformacion:
     def _convertir_fechas(self, df: pd.DataFrame, nombre_df: str) -> pd.DataFrame:
         """Convierte columnas de fecha a datetime y luego a formato YYYY-MM-DD."""
 
-        columnas_fecha = [
-            col
-            for col in df.columns
-            if "date" in col.lower() or col.lower().endswith("_since")
-        ]
+        columnas_fecha = []
+        for col in df.columns:
+            col_lower = col.lower()
+            es_columna_fecha = (
+                col_lower == "date"
+                or col_lower.startswith("date_")
+                or col_lower.endswith("_date")
+                or col_lower.endswith("_since")
+            )
+            if es_columna_fecha:
+                columnas_fecha.append(col)
 
         if not columnas_fecha:
             logging.warning("%s no contiene columnas de fecha detectables", nombre_df)
@@ -287,6 +293,10 @@ class Transformacion:
             listings_sel = listings_sel.rename(columns={"id": "listing_id"})
         if "neighbourhood_cleansed" in listings_sel.columns:
             listings_sel = listings_sel.rename(columns={"neighbourhood_cleansed": "neighbourhood"})
+        if "price" in listings_sel.columns:
+            listings_sel = listings_sel.rename(columns={"price": "listing_price"})
+        if "price_category" in listings_sel.columns:
+            listings_sel = listings_sel.rename(columns={"price_category": "listing_price_category"})
 
         df_final = pd.merge(
             calendar,
@@ -296,6 +306,18 @@ class Transformacion:
         )
 
         df_final = pd.merge(df_final, reviews_agg, on="listing_id", how="left")
+
+        if "price" in df_final.columns and "listing_price" in df_final.columns:
+            df_final["price"] = df_final["price"].fillna(df_final["listing_price"])
+        elif "price" not in df_final.columns and "listing_price" in df_final.columns:
+            df_final = df_final.rename(columns={"listing_price": "price"})
+
+        if "price_category" in df_final.columns and "listing_price_category" in df_final.columns:
+            df_final["price_category"] = df_final["price_category"].fillna(df_final["listing_price_category"])
+        elif "price_category" not in df_final.columns and "listing_price_category" in df_final.columns:
+            df_final = df_final.rename(columns={"listing_price_category": "price_category"})
+
+        self._categorizar_precios(df_final, "df_final", "price")
 
         columnas_salida = [
             "listing_id",
